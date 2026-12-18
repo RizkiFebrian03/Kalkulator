@@ -1,0 +1,112 @@
+body{
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg,
+          #525297,
+          #080000,
+          rgba(243, 2, 42, 0.956),
+          rgba(114, 230, 250, 0.982),
+          gray,
+          #000,
+          #1414e9);
+    font-family: Arial, Helvetica, sans-serif;
+}
+.bubble {
+      position: fixed;
+      bottom: -50px;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(rgba(0, 255, 255, 0.816),
+          rgba(255, 242, 0, 0.999),
+          rgb(0, 0, 0));
+      border-radius: 50%;
+      animation: floatBubble 0s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes floatBubble {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+h1{
+    text-align: center;
+      color: rgb(253, 249, 253);
+      font-size: 3rem;
+      padding-bottom: 1rem;
+      text-shadow: 0 0 10px cyan, 0 0 20px green, 0 0 30px yellow;
+      animation: glow 2s infinite;
+      -webkit-text-stroke: 3px black;
+      font-family: Georgia, "Times New Roman", Times, serif;  
+}
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.calculator{
+    width: 250px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+#display{
+    width: 230px;
+    height: 50px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.button{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+}
+.btn{
+    padding: 15px;
+    margin-right: 2px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+.btn:active{
+    background-color: #ddd;
+}
+.operator{
+    background-color: #f9a225;
+}
+.operator:active{
+    background-color: #e53935;
+}
+.clear{
+    grid-column: span 4;
+    background-color: #e53935;
+    color: white;
+    width: 100%;
+}
+.clear:active{
+    background-color: #e53935;
+}
